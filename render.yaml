@@ -1,0 +1,25 @@
+
+services:
+  - type: web
+    name: listing-reviewer
+    env: docker
+    plan: standard
+    autoDeploy: true
+    region: oregon
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: listings-db
+          property: connectionString
+      - key: APP_PASSWORD
+        sync: false
+      - key: HH_LOCATIONS
+        value: "Atlanta, GA;Savannah, GA"
+      - key: HH_TYPES
+        value: "for_sale;for_rent"
+      - key: HH_PAST_DAYS
+        value: "1"
+    dockerfilePath: ./Dockerfile
+databases:
+  - name: listings-db
+    plan: standard
